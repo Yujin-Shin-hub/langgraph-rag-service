@@ -1,0 +1,126 @@
+=============================================================
+Etching 공정 가이드
+반도체/디스플레이 공정 엔지니어 참고 문서
+=============================================================
+
+1. Etching 공정 개요
+---------------------------------------------------------
+Etching은 포토리소그래피(photolithography)로 정의된 패턴에 따라 박막 또는 기판을 선택적으로 제거하는 공정이다.
+반도체 미세 패턴 형성의 핵심 공정으로, Wet Etching과 Dry Etching으로 구분된다.
+
+주요 Dry Etching 방식:
+- RIE (Reactive Ion Etching): 물리적 이온 충격 + 화학 반응, 이방성(anisotropic) 식각
+- ICP-RIE (Inductively Coupled Plasma RIE): 고밀도 플라즈마, 고선택비, 초미세 패턴 적용
+- CCP (Capacitively Coupled Plasma): 균일한 식각, 대면적 처리에 유리
+- ALE (Atomic Layer Etching): 원자 단위 제어, 차세대 노드 적용
+
+
+2. CD (Critical Dimension) 정의 및 중요성
+---------------------------------------------------------
+CD(Critical Dimension)는 패턴의 선폭(linewidth)으로, 반도체 소자 성능과 수율에 직결된다.
+
+CD 관련 주요 지표:
+- CD Mean: 웨이퍼 전체 CD 평균값
+- CDU (CD Uniformity): 웨이퍼 내/웨이퍼 간 CD 편차
+- CD Bias: Target CD 대비 실제 CD의 차이 (CD Bias = CD_actual - CD_target)
+- LER (Line Edge Roughness): 패턴 엣지의 거칠기, 노이즈 마진에 영향
+- LWR (Line Width Roughness): 선폭의 거칠기
+
+CD Variation 허용 기준 (일반):
+- CDU (3σ): ±5% 이내 (공정 및 노드에 따라 다름)
+- CD Bias: ±2nm 이내 (최신 노드 기준)
+
+
+3. CD Variation 발생 주요 원인
+---------------------------------------------------------
+CD Variation은 Etching 공정뿐만 아니라 전 단계(리소그래피)와의 연관성도 있으나,
+Etching 공정 자체에서 기인하는 원인은 다음과 같다.
+
+[원인 1] Plasma Instability (플라즈마 불안정)
+- 설명: 플라즈마 밀도 또는 에너지의 시간적·공간적 불균일로 인해 식각 속도 변동 발생
+- 증상: CDU 악화, 웨이퍼 내 CD map에서 ring 패턴 또는 center-edge 패턴 관찰
+- 진단: OES(Optical Emission Spectroscopy) 모니터링, DC bias 전압 trend 분석, RF 반사 전력 점검
+- 조치: RF 매처(matcher) 재조정, 챔버 컨디셔닝, 전극 교체, 공정 레시피 상 pressure/RF 최적화
+
+[원인 2] Gas Flow Imbalance (가스 유량 불균형)
+- 설명: 식각 가스(Cl2, HBr, CF4, SF6 등) 유량이 불균일하거나 MFC 오차 발생
+- 증상: CD가 웨이퍼 특정 영역에서 systematic하게 벗어남, 가스 조성비 변화
+- 진단: MFC 유량 정확도 검증, 가스 분배판(gas distribution plate) 균일도 확인
+- 조치: MFC 교정(calibration), 가스 분배판 점검 및 교체, 레시피 가스 유량 재설정
+
+[원인 3] Mask Erosion (마스크 침식)
+- 설명: 포토레지스트(PR) 마스크 또는 하드마스크(hard mask)가 식각 중 과도하게 손실
+- 증상: CD가 원하는 값보다 크게 식각됨(CD bias 양의 방향), 프로파일(profile) 기울어짐
+- 진단: SEM(Scanning Electron Microscope)으로 마스크 잔존 두께 확인, 선택비(selectivity) 측정
+- 조치: 레지스트 두께 증가, 하드마스크 적용 또는 변경, 식각 조건(pressure, bias) 최적화
+
+[원인 4] Temperature Non-Uniformity (온도 불균일)
+- 설명: 척(chuck) 또는 챔버 내 온도 불균일로 화학 반응 속도 차이 발생
+- 증상: CD map과 chuck 온도 분포 패턴이 유사
+- 진단: 척 온도 맵 측정(thermal mapping), 히터 zone 별 온도 로그 분석
+- 조치: 척 온도 재설정 및 균일화, 히터 교체, ESC(Electrostatic Chuck) 점검
+
+[원인 5] Chamber Wall Condition 변화
+- 설명: 챔버 벽면 증착물(polymer) 상태 변화로 인해 플라즈마 화학 환경 변동
+- 증상: 공정 시작 후 시간이 지남에 따라 CD가 드리프트(drift)
+- 진단: 챔버 conditioning 이력, 공정 Run 수에 따른 CD trend
+- 조치: 챔버 cleaning 주기 재설정, conditioning wafer 사용, seasoning 강화
+
+[원인 6] OAL (Over Etch Amount Loss) 문제
+- 설명: 오버 에치(over etch) 시간이 과도하거나 부족하여 CD 변동
+- 증상: CD bias가 배치(lot)마다 다름, EPD(End Point Detection) 불안정
+- 진단: EPD 신호 분석, OES 트렌드 확인
+- 조치: Over etch 시간 최적화, EPD 파라미터 재설정
+
+
+4. CD Variation 트러블슈팅 절차
+---------------------------------------------------------
+Step 1. CD Map 패턴 분석
+  - Center Heavy (+): 가스 분배 불균일(center 과잉), chuck 온도 center 높음
+  - Edge Heavy (+): 플라즈마 edge 강화, 가스 edge 누설
+  - Radial (Ring 패턴): RF 정합 문제, 챔버 대칭성 불량
+  - Random Variation: 가스 순도, EPD 신호 불안정
+
+Step 2. 파라미터 로그 확인
+  - RF power, DC bias, pressure, gas flow, chuck temperature 이상 여부
+  - 변화 시점과 CD 트렌드 상관관계 분석
+
+Step 3. 리소그래피 영향 배제
+  - Photo 공정 CD 측정값 확인 (OCD 또는 CD-SEM)
+  - Litho CD 정상이면 Etching 원인으로 확정
+
+Step 4. 단일 파라미터 변경 실험(DOE)
+  - Pressure, RF power, gas flow 한 가지씩 변경하여 영향 확인
+
+Step 5. 챔버 컨디션 확인
+  - 최근 PM, cleaning 이력 검토
+  - Dummy wafer로 seasoning 후 재측정
+
+
+5. Etching 공정 주요 파라미터
+---------------------------------------------------------
+| 파라미터           | 일반 범위          | 영향                           |
+|--------------------|--------------------|--------------------------------|
+| 챔버 압력          | 5~100 mTorr        | 이온 평균 자유 경로, 이방성    |
+| ICP Power          | 100~2000 W         | 플라즈마 밀도, 식각 속도       |
+| Bias Power (RF)    | 0~500 W            | 이온 에너지, CD bias, 프로파일 |
+| 척(Chuck) 온도     | -20~80°C           | 식각 속도, 선택비, CDU         |
+| Cl2 유량           | 20~200 sccm        | Si 식각 속도                   |
+| HBr 유량           | 20~200 sccm        | 선택비, 프로파일               |
+| O2 유량            | 0~20 sccm          | 패시베이션(passivation), CDU   |
+| 공정 시간          | 30~300 sec         | 식각 깊이, over etch           |
+
+
+6. Etching 정기 유지보수 (PM) 가이드
+---------------------------------------------------------
+PM 주기: RF 누적 시간 또는 웨이퍼 투입 수 기준
+- Daily: OES 베이스라인 확인, CD 모니터링 웨이퍼 측정
+- Weekly: MFC 유량 검증, 챔버 압력 게이지 교정
+- Monthly: 챔버 세정, 전극(electrode) 및 포커스 링(focus ring) 점검
+- Quarterly: 챔버 full open, 내벽 교체, ESC 점검
+
+포커스 링(Focus Ring) 교체 기준:
+- 마모량 측정: 두께가 초기 대비 20% 이상 감소 시 교체
+- 교체 후: 반드시 seasoning 및 CD 검증 필수
+
+=============================================================

@@ -1,0 +1,32 @@
+services:
+  backend:
+    build: ./backend
+    container_name: langgraph-rag-backend
+    volumes:
+      - ./backend/docs:/app/docs
+      - ./backend/chroma_db:/app/chroma_db
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}
+      - OPENAI_EMBEDDING_MODEL=${OPENAI_EMBEDDING_MODEL:-text-embedding-3-small}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health').read(); print('ok')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  frontend:
+    build: ./frontend
+    container_name: langgraph-rag-frontend
+    ports:
+      - "8501:8501"
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      # Docker 네트워크 안에서는 backend 컨테이너 이름으로 접근해야 한다.
+      # 호스트 환경변수 BACKEND_URL이 없을 경우 http://backend:8000 으로 기본 설정.
+      - BACKEND_URL=${BACKEND_URL:-http://backend:8000}

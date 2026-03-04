@@ -1,0 +1,167 @@
+=============================================================
+장비 매뉴얼 요약 (Equipment Manual Summary)
+반도체/디스플레이 공정 엔지니어 참고 문서
+=============================================================
+
+=============================================================
+[장비 1] PECVD-A (Plasma Enhanced CVD System)
+제조사: Applied Materials (AMAT) / Centura Series
+=============================================================
+
+장비 개요:
+- 목적: SiN, SiO2, a-Si 등 PECVD 박막 증착
+- 챔버 수: 4 Process Chamber + 1 Load Lock
+- 처리 방식: Single Wafer, 300mm 대응
+
+주요 구성 부품:
+1. Showerhead (샤워헤드)
+   - 기능: 반응 가스를 균일하게 웨이퍼 위에 분배
+   - 재질: 알루미늄 아노다이징 또는 세라믹 코팅
+   - 교체 기준: 누적 RF 시간 500시간 또는 particle 기준 초과 시
+   - 교체 후 조치: 반드시 seasoning 30 사이클 이상 실시
+
+2. RF Generator & Matcher
+   - 주파수: 13.56 MHz (HF) + 350 kHz (LF, 옵션)
+   - 출력 범위: 100~1500 W
+   - 반사 전력 기준: Reflected Power < 5 W 유지
+   - 점검 주기: 월 1회 반사 전력 측정, 분기 1회 매처 내부 점검
+
+3. MFC (Mass Flow Controller)
+   - 가스 종류: SiH4, NH3, N2O, N2, He
+   - 교정 주기: 분기 1회
+   - 이상 징후: 유량 편차 ±2% 이상 시 교체 검토
+
+4. Heater & Temperature Controller
+   - 동작 범위: 150~400°C
+   - 균일도 기준: ±2°C 이내 (웨이퍼 전면)
+   - 점검: 분기 1회 thermal mapping 실시
+
+5. Throttle Valve & APC (Automatic Pressure Controller)
+   - 압력 범위: 0.5~10 Torr
+   - 점검: 월 1회 압력 응답 특성 확인
+
+트러블슈팅 가이드:
+| 증상                    | 가능한 원인              | 조치                        |
+|-------------------------|--------------------------|-----------------------------|
+| Particle 급증           | Showerhead flaking       | Showerhead 교체, Seasoning  |
+| 증착 속도 감소          | MFC 유량 오류, 가스 오염 | MFC 교정, 가스 순도 확인   |
+| 막 두께 불균일          | 온도 불균일, 가스 분배 이상 | Thermal mapping, SH 점검  |
+| RF 불안정               | Matcher 불량, 전극 오염  | Matcher 점검, 전극 교체     |
+| 압력 이상               | Throttle valve 동작 불량 | APC 점검, 밸브 교체         |
+
+PM(Preventive Maintenance) 체크리스트:
+□ 챔버 내벽 육안 검사 및 dry cleaning
+□ Showerhead 상태 확인 (두께, 표면 상태)
+□ RF 반사 전력 측정
+□ MFC 유량 검증 (전 채널)
+□ 히터 온도 균일도 측정
+□ 리프트 핀 높이 측정 및 조정
+□ 가스 라인 Leak check
+□ Throttle valve 동작 확인
+□ Seasoning 실시 (규정 사이클 이상)
+□ Particle monitoring wafer 측정 및 합격 확인
+
+
+=============================================================
+[장비 2] ICP Etcher-C (Inductively Coupled Plasma Etcher)
+제조사: Lam Research / VECTOR Series
+=============================================================
+
+장비 개요:
+- 목적: Si, SiO2, SiN, 금속 등 다양한 박막 건식 식각
+- 챔버 수: 2 Process Chamber + 1 Load Lock
+- 처리 방식: Single Wafer, 300mm 대응
+
+주요 구성 부품:
+1. ICP Coil & RF Generator (Source Power)
+   - 주파수: 13.56 MHz
+   - 출력 범위: 100~2000 W
+   - 기능: 고밀도 플라즈마 생성
+   - 점검: 월 1회 코일 상태 및 반사 전력 확인
+
+2. Bias RF Generator & Matcher (Bias Power)
+   - 주파수: 2 MHz 또는 13.56 MHz
+   - 출력 범위: 0~500 W
+   - 기능: 이온 에너지 제어, CD bias 및 프로파일 제어
+   - 중요: Bias power는 CD와 직결되므로 정확한 제어 필수
+
+3. ESC (Electrostatic Chuck)
+   - 기능: 정전기로 웨이퍼 고정, 냉각 가스(He) 공급으로 온도 제어
+   - 온도 범위: -20~80°C
+   - Zone: Center / Edge 2 zone 독립 제어
+   - 교체 기준: 온도 균일도 ±3°C 이상 초과, 클램핑 이상 시
+   - 교체 주기: 약 1~2년 (사용 조건에 따라 상이)
+
+4. Focus Ring (포커스 링)
+   - 기능: 웨이퍼 엣지의 플라즈마 균일도 유지
+   - 재질: Si 또는 SiC (공정에 따라 선택)
+   - 교체 기준: 두께 감소 20% 이상, CD 엣지 변화 감지 시
+   - 교체 후 조치: Conditioning 실시 (더미 웨이퍼 10~20매)
+
+5. MFC 시스템
+   - 가스 종류: Cl2, HBr, CF4, SF6, O2, N2, Ar, He
+   - 교정 주기: 분기 1회
+   - 이상 징후: 유량 편차 ±2% 이상, CD 편차 발생 시 즉시 확인
+
+6. OES (Optical Emission Spectroscopy)
+   - 기능: 식각 종점(End Point) 감지, 플라즈마 상태 모니터링
+   - 주요 파장: Cl (725 nm), Si (288 nm), O (777 nm)
+   - 점검: 광섬유 오염 시 신호 감도 저하 → 정기 세정 필요
+
+트러블슈팅 가이드:
+| 증상                    | 가능한 원인              | 조치                        |
+|-------------------------|--------------------------|-----------------------------|
+| CDU 악화 (center-edge)  | ESC 온도 불균일          | ESC 온도 매핑, ESC 교체    |
+| CDU 악화 (ring 패턴)    | RF Matcher 불량          | Matcher 점검, 커패시터 교체 |
+| CD Bias 증가            | Mask erosion, bias 오류  | 마스크 두께 확인, bias 조정 |
+| 식각 속도 감소          | 챔버 폴리머 누적         | 챔버 cleaning               |
+| EPD 신호 불안정         | OES 오염, 플라즈마 불안정 | OES 세정, 공정 조건 점검  |
+| 프로파일 기울어짐       | 압력 이상, 챔버 비대칭   | 압력 확인, 챔버 점검        |
+
+PM(Preventive Maintenance) 체크리스트:
+□ 챔버 내벽 폴리머 제거 (dry cleaning)
+□ Focus ring 두께 측정
+□ ESC 온도 균일도 측정 (thermal mapping)
+□ RF source/bias 반사 전력 측정
+□ MFC 유량 검증 (전 채널)
+□ OES 광섬유 세정 및 신호 검증
+□ 가스 라인 Leak check
+□ Throttle valve 동작 확인
+□ 챔버 Conditioning (더미 웨이퍼 10매)
+□ CD monitoring wafer 측정 및 합격 확인
+
+
+=============================================================
+[장비 3] LPCVD-B (Low Pressure CVD Furnace)
+제조사: Tokyo Electron (TEL) / Alpha-8S Series
+=============================================================
+
+장비 개요:
+- 목적: Poly-Si, SiN, SiO2 배치(batch) 증착
+- 처리 방식: Vertical Furnace, 최대 150매 배치 처리
+- 온도 범위: 300~900°C
+
+주요 구성 부품:
+1. Quartz Tube & Boat
+   - 웨이퍼를 담는 quartz 보트(boat)와 반응 튜브(tube)
+   - 교체 기준: 크랙, 변형, 오염 심화 시
+   - 교체 후: 반드시 dry cleaning 및 seasoning 실시
+
+2. Heater Zone (히터 존)
+   - 보통 5 Zone 독립 제어 (Top/Upper-Center/Center/Lower-Center/Bottom)
+   - 균일도 기준: ±1°C 이내
+   - 점검: 분기 1회 온도 프로파일 측정
+
+3. MFC 시스템
+   - 가스 종류: SiH4, SiH2Cl2, NH3, N2O, HCl, N2
+   - 교정: 분기 1회
+
+트러블슈팅 가이드:
+| 증상                    | 가능한 원인              | 조치                        |
+|-------------------------|--------------------------|-----------------------------|
+| 배치 내 두께 불균일     | 온도 zone 불균일         | 히터 zone 재조정            |
+| Particle 급증           | Quartz boat/tube flaking | Tube/boat 교체, Seasoning   |
+| 증착 속도 변화          | 가스 순도, MFC 오류      | MFC 교정, 가스 확인         |
+| 막질 이상 (굴절률)      | 가스 조성비 오류         | MFC 검증, 레시피 확인       |
+
+=============================================================

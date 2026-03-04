@@ -1,0 +1,103 @@
+=============================================================
+CVD (Chemical Vapor Deposition) 공정 가이드
+반도체/디스플레이 공정 엔지니어 참고 문서
+=============================================================
+
+1. CVD 공정 개요
+---------------------------------------------------------
+CVD(Chemical Vapor Deposition)는 기체 상태의 반응 물질을 기판 위에서 화학반응을 통해 박막을 증착하는 공정이다.
+반도체 제조에서 SiO2, Si3N4, 폴리실리콘, 텅스텐 등 다양한 박막 형성에 사용된다.
+
+주요 CVD 방식:
+- LPCVD (Low Pressure CVD): 저압 환경에서 균일한 박막 증착, 배치 처리 방식
+- PECVD (Plasma Enhanced CVD): 플라즈마를 이용해 저온에서 증착, 디스플레이 및 BEOL 공정에 적합
+- SACVD (Sub-Atmospheric CVD): 갭 필(gap fill) 능력 우수, STI 공정 등에 활용
+- MOCVD (Metal Organic CVD): III-V족 화합물 반도체 성장에 사용
+
+
+2. CVD 공정 주요 파라미터
+---------------------------------------------------------
+| 파라미터          | 일반 범위             | 영향                          |
+|-------------------|-----------------------|-------------------------------|
+| 챔버 온도         | 300~700°C             | 반응 속도, 막질, 막 특성      |
+| 챔버 압력         | 0.1~760 Torr          | 균일도, 증착 속도, step coverage |
+| RF Power (PECVD)  | 100~1000 W            | 플라즈마 밀도, 막 스트레스     |
+| 가스 유량 (SiH4)  | 50~500 sccm           | 증착 속도, 화학량              |
+| 가스 유량 (N2O)   | 500~5000 sccm         | 산화막 조성비                  |
+| He/N2 캐리어 가스 | 500~2000 sccm         | 균일도, 반응물 희석            |
+
+
+3. CVD Particle Defect 주요 원인
+---------------------------------------------------------
+CVD 공정에서 particle defect 증가는 수율(yield)에 직접적인 영향을 미친다.
+다음은 particle 발생의 주요 원인과 진단 방법이다.
+
+[원인 1] Chamber Contamination (챔버 오염)
+- 설명: 챔버 내벽 및 샤워헤드(showerhead)에 증착 부산물이 누적되어 flaking 발생
+- 증상: 웨이퍼 전면(全面)에 걸쳐 particle 분포, PM(Preventive Maintenance) 직후 재현
+- 진단: Chamber particle trend 분석, QDR(Quartz Dome Replace) 이력 확인
+- 조치: Chamber wet/dry cleaning 실시, showerhead 교체, seasoning 공정 수행
+
+[원인 2] Gas Purity 문제 (가스 순도 저하)
+- 설명: 소스 가스(SiH4, NH3, N2O 등)에 수분 또는 산소 등 불순물 혼입
+- 증상: Particle 증가와 함께 막의 굴절률(refractive index), 두께 이상 동반
+- 진단: 가스 순도 분석기(gas analyzer) 측정, 가스 캐비닛 leak 점검
+- 조치: 가스 라인 퍼지(purge), 가스 실린더 교체, MFC(Mass Flow Controller) 점검
+
+[원인 3] Wafer Handling 문제
+- 설명: 로봇 암(robot arm), 리프트 핀(lift pin), 척(chuck) 등 기계적 접촉에 의한 particle 생성
+- 증상: Particle 위치가 웨이퍼 엣지(edge) 또는 특정 패턴으로 반복
+- 진단: Particle map 패턴 분석, 로봇 암 접촉 이력 확인
+- 조치: 리프트 핀 높이 조정, 로봇 암 속도 및 가속도 최적화, 척 표면 검사
+
+[원인 4] Pressure Fluctuation (압력 불안정)
+- 설명: 챔버 압력이 불안정하면 가스 흐름이 교란되어 입자 발생
+- 증상: 압력 로그에서 스파이크(spike) 확인, particle trend와 상관관계
+- 진단: Process log의 pressure trend 분석, throttle valve 동작 확인
+- 조치: APC(Automatic Pressure Controller) 점검, throttle valve 교체
+
+[원인 5] RF Power 불안정 (PECVD 해당)
+- 설명: RF 매칭 불량 또는 전극 오염으로 플라즈마 불안정 → particle 생성
+- 증상: Particle과 함께 증착 속도 변동
+- 진단: RF 반사 전력(reflected power) 모니터링
+- 조치: RF 매처(matcher) 재조정, 전극(electrode) 세정 또는 교체
+
+
+4. CVD 공정 Particle Defect 트러블슈팅 절차
+---------------------------------------------------------
+Step 1. Particle map 패턴 분석
+  - Center heavy: 샤워헤드 또는 RF 문제
+  - Edge heavy: 리프트 핀, 로봇 암, 챔버 링(ring) 문제
+  - Random: 가스 순도, 챔버 오염 가능성
+
+Step 2. 공정 파라미터 로그 확인
+  - Pressure, RF power, temperature, gas flow 이상 여부 확인
+  - Particle 증가 시점과 파라미터 변화 시점 상관관계 분석
+
+Step 3. PM(Preventive Maintenance) 이력 확인
+  - 최근 PM 이후 particle 증가라면 seasoning 불충분 의심
+  - PM 직전 particle 증가라면 챔버 오염 누적 의심
+
+Step 4. 가스 라인 점검
+  - MFC 유량 정확도 확인
+  - 가스 라인 leak 점검
+
+Step 5. 장비 격리 및 원인 확인
+  - 동일 공정 타 장비와 particle 수준 비교
+
+
+5. CVD 정기 유지보수 (PM) 가이드
+---------------------------------------------------------
+PM 주기: 웨이퍼 투입 기준 또는 누적 RF 시간 기준
+- Daily: 챔버 condition 확인, particle 모니터링 wafer 측정
+- Weekly: 가스 라인 leak check, MFC 유량 확인
+- Monthly: 샤워헤드 세정 또는 교체, 챔버 링 점검
+- Quarterly: 챔버 full wet cleaning, 전극 교체, 히터 점검
+
+Seasoning 절차 (PM 후 필수):
+1. 챔버 온도 안정화 (15분 이상)
+2. Dry cleaning (O2 plasma, 10분)
+3. SiN 또는 SiO2 seasoning 증착 (더미 웨이퍼 없이 공 챔버에 10~30 사이클)
+4. Particle monitoring wafer 측정 (기준값 이하 확인 후 생산 투입)
+
+=============================================================
