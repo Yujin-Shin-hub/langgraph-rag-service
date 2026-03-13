@@ -400,7 +400,7 @@ langgraph-rag-service/
 프로젝트 루트의 `.env` 파일:
 
 ```env
-OPENAI_API_KEY=sk-...
+OPENAI_API_KEY=...
 OPENAI_MODEL=gpt-4o-mini
 OPENAI_EMBEDDING_MODEL=text-embedding-3-small
 ```
